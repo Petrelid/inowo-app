@@ -8,6 +8,7 @@ import Breadcrumbs from "../../components/Breadcrumbs";
 import BackButton from "../../components/BackButton";
 import StatusBadge from "../../components/StatusBadge";
 import AddressLink from "../../components/AddressLink";
+import CopyEventLinkButton from "../../components/CopyEventLinkButton";
 import EventActions from "../../components/wallet/EventActions";
 import OrganizerPanel from "../../components/wallet/OrganizerPanel";
 import { api, ApiError } from "../../lib/api";
@@ -89,6 +90,7 @@ export default async function EventDetailPage({ params }: Props) {
           <div className="flex flex-wrap items-center gap-3 mb-3">
             <h1 className="text-3xl sm:text-4xl font-bold">{event.name}</h1>
             <StatusBadge status={event.status} />
+            <CopyEventLinkButton />
           </div>
           <p className="text-slate-400 mb-4">
             {event.venue} · {formatDateTimeFromUnix(event.date_unix)}

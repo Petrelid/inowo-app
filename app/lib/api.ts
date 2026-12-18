@@ -53,9 +53,9 @@ export const api = {
   organizerStats: (address: string) =>
     get<OrganizerStats>(`/api/addresses/${encodeURIComponent(address)}/organizer-stats`),
   /** Up to 50 event IDs this address has ever created, oldest first. */
-  organizerEvents: (address: string) =>
+  organizerEvents: (address: string, opts?: { limit?: number; offset?: number }) =>
     get<{ data: number[]; total: number }>(
-      `/api/addresses/${encodeURIComponent(address)}/organizer-events?limit=50`
+      `/api/addresses/${encodeURIComponent(address)}/organizer-events?limit=${opts?.limit ?? 50}&offset=${opts?.offset ?? 0}`
     ),
   /** Platform-wide feed of what's happened across every event, newest first. */
   activity: (opts?: { limit?: number; offset?: number }) =>

@@ -54,3 +54,39 @@ describe("EventActions expired state", () => {
     expect(screen.getByText(/missed its funding deadline/i)).toBeTruthy();
   });
 });
+
+describe("EventActions funding deadline countdown", () => {
+  it("shows the days left to reach the funding goal for a future deadline", () => {
+    const fundingDeadline = Math.floor(Date.now() / 1000) + 3 * 24 * 60 * 60;
+    render(
+      <EventActions
+        eventId={1}
+        status="Active"
+        tiers={[]}
+        fundingDeadline={fundingDeadline}
+        fundingGoal="10000000"
+        balance="0"
+      />
+    );
+    expect(screen.getByText(/days left to reach the funding goal/i)).toBeTruthy();
+  });
+
+  it("hides the countdown once the deadline has passed", () => {
+    renderActions("9999999");
+    expect(screen.queryByText(/left to reach the funding goal/i)).toBeNull();
+  });
+
+  it("hides the countdown when there is no funding deadline", () => {
+    render(
+      <EventActions
+        eventId={1}
+        status="Active"
+        tiers={[]}
+        fundingDeadline={null}
+        fundingGoal="10000000"
+        balance="0"
+      />
+    );
+    expect(screen.queryByText(/left to reach the funding goal/i)).toBeNull();
+  });
+});

@@ -42,7 +42,7 @@ export default async function CheckInPage({ params }: Props) {
       <div className="max-w-xl mx-auto px-4 sm:px-6 py-10">
         <BackButton label="Back to event" />
 
-        <h1 className="text-2xl font-bold mb-1">{event.name}</h1>
+        <h1 className="text-2xl font-bold mb-1 wrap-anywhere">{event.name}</h1>
         <p className="text-slate-400 text-sm mb-8">Check-in</p>
 
         <CheckInPanel

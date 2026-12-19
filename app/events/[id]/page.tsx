@@ -88,14 +88,16 @@ export default async function EventDetailPage({ params }: Props) {
 
         <header className="mb-10">
           <div className="flex flex-wrap items-center gap-3 mb-3">
-            <h1 className="text-3xl sm:text-4xl font-bold">{event.name}</h1>
+            <h1 className="min-w-0 text-3xl sm:text-4xl font-bold wrap-anywhere">{event.name}</h1>
             <StatusBadge status={event.status} />
             <CopyEventLinkButton />
           </div>
-          <p className="text-slate-400 mb-4">
+          <p className="text-slate-400 mb-4 wrap-anywhere">
             {event.venue} · {formatDateTimeFromUnix(event.date_unix)}
           </p>
-          <p className="text-slate-300 max-w-3xl leading-relaxed mb-4">{event.description}</p>
+          <p className="text-slate-300 max-w-3xl leading-relaxed mb-4 wrap-anywhere">
+            {event.description}
+          </p>
           <p className="text-sm text-slate-500">
             Organized by <AddressLink address={event.organizer} />
             {" · "}
@@ -127,8 +129,8 @@ export default async function EventDetailPage({ params }: Props) {
                       key={tier.name}
                       className="bg-slate-900 border border-white/10 rounded-xl p-5 flex items-center justify-between gap-4"
                     >
-                      <div>
-                        <p className="font-medium">{tier.name}</p>
+                      <div className="min-w-0">
+                        <p className="font-medium wrap-anywhere">{tier.name}</p>
                         <p className="text-sm text-slate-400">
                           {tier.tickets_sold} / {tier.supply_cap} sold
                           {soldOut && " · Sold out"}
@@ -178,7 +180,7 @@ export default async function EventDetailPage({ params }: Props) {
                   {publishedBudgetLines.map((line) => (
                     <li key={line.id} className="p-4 text-sm">
                       <div className="flex justify-between gap-4 mb-1">
-                        <span className="font-medium">{line.purpose}</span>
+                        <span className="min-w-0 font-medium wrap-anywhere">{line.purpose}</span>
                         <span className="font-mono shrink-0">
                           {formatUsdc(line.released)} / {formatUsdc(line.amount)}
                         </span>
@@ -212,7 +214,7 @@ export default async function EventDetailPage({ params }: Props) {
                   {payouts.map((p) => (
                     <li key={p.id} className="p-4 text-sm">
                       <div className="flex justify-between gap-4 mb-1">
-                        <span className="font-medium">{p.memo}</span>
+                        <span className="min-w-0 font-medium wrap-anywhere">{p.memo}</span>
                         <span className="font-mono shrink-0">{formatUsdc(p.amount)}</span>
                       </div>
                       <div className="flex justify-between gap-4 text-slate-500">

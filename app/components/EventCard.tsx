@@ -13,7 +13,9 @@ export default function EventCard({ event }: { event: InowoEvent }) {
     <Link href={`/events/${event.id}`} className="block h-full">
       <div className="bg-slate-900 border border-white/10 hover:border-violet-500/40 rounded-xl p-6 transition-colors h-full flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-semibold text-lg leading-tight">{event.name}</h3>
+          <h3 className="min-w-0 font-semibold text-lg leading-tight wrap-anywhere">
+            {event.name}
+          </h3>
           <div className="flex shrink-0 flex-col items-end gap-1">
             <StatusBadge status={event.status} />
             {fullyFunded && <span className="text-[10px] text-violet-300">Fully funded</span>}
@@ -21,7 +23,7 @@ export default function EventCard({ event }: { event: InowoEvent }) {
         </div>
 
         <div className="text-sm text-slate-400 flex flex-col gap-1">
-          <span>{event.venue}</span>
+          <span className="wrap-anywhere">{event.venue}</span>
           <span>{formatDate(event.date_unix)}</span>
         </div>
 

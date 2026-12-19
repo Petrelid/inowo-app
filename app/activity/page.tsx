@@ -112,17 +112,17 @@ export default async function ActivityPage({ searchParams }: Props) {
 
 function FeedRow({ item, eventName }: { item: FeedItem; eventName: string }) {
   return (
-    <li className="p-4 text-sm flex items-start justify-between gap-4">
-      <div className="flex items-start gap-3">
+    <li className="p-4 text-sm flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+      <div className="flex min-w-0 items-start gap-3">
         <span aria-hidden="true" className="text-base leading-5 w-5 text-center shrink-0">
           {ICONS[item.type]}
         </span>
-        <div>
-          <p>
+        <div className="min-w-0">
+          <p className="wrap-break-word">
             <AddressLink address={item.address} /> {LABELS[item.type]}{" "}
             <Link
               href={`/events/${item.event_id}`}
-              className="text-violet-400 hover:text-violet-300"
+              className="text-violet-400 hover:text-violet-300 wrap-anywhere"
             >
               {eventName}
             </Link>
@@ -144,7 +144,8 @@ function FeedRow({ item, eventName }: { item: FeedItem; eventName: string }) {
         </div>
       </div>
       {item.amount !== undefined && (
-        <span className="font-mono shrink-0">{formatUsdc(item.amount)}</span>
+        // Below the text on mobile, indented past the icon (w-5 + gap-3); beside it from sm up.
+        <span className="font-mono shrink-0 pl-8 sm:pl-0">{formatUsdc(item.amount)}</span>
       )}
     </li>
   );

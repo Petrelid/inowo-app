@@ -12,14 +12,16 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
-            <li key={`${item.label}-${i}`} className="flex items-center gap-1.5">
+            <li key={`${item.label}-${i}`} className="flex min-w-0 items-center gap-1.5">
               {i > 0 && <span aria-hidden="true">/</span>}
               {item.href && !last ? (
                 <Link href={item.href} className="hover:text-white transition-colors">
                   {item.label}
                 </Link>
               ) : (
-                <span aria-current={last ? "page" : undefined}>{item.label}</span>
+                <span aria-current={last ? "page" : undefined} className="min-w-0 wrap-anywhere">
+                  {item.label}
+                </span>
               )}
             </li>
           );

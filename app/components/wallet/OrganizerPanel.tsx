@@ -100,14 +100,14 @@ export default function OrganizerPanel({
 
   return (
     <div className={`${panelClass} border-violet-500/30`}>
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
         <div>
           <h2 className="font-semibold">Organizer</h2>
           <p className="text-xs text-slate-500 mt-1">Only you can see these controls.</p>
         </div>
         <Link
           href={`/events/${eventId}/check-in`}
-          className="shrink-0 text-sm text-violet-400 hover:text-violet-300"
+          className="shrink-0 inline-flex items-center min-h-11 sm:min-h-0 text-sm text-violet-400 hover:text-violet-300"
         >
           Check in tickets →
         </Link>
@@ -136,7 +136,7 @@ export default function OrganizerPanel({
           ) : (
             <button
               onClick={() => setEditingDetails(true)}
-              className="text-sm text-violet-400 hover:text-violet-300 pb-3 border-b border-white/10 text-left"
+              className="w-full min-h-11 sm:min-h-0 text-sm text-violet-400 hover:text-violet-300 pb-3 border-b border-white/10 text-left"
             >
               Edit event details
             </button>
@@ -308,7 +308,7 @@ function CopySponsorsButton({ eventId }: { eventId: number }) {
       <button
         onClick={copy}
         disabled={busy}
-        className="text-sm text-violet-400 hover:text-violet-300 disabled:opacity-50"
+        className="min-h-11 sm:min-h-0 text-sm text-violet-400 hover:text-violet-300 disabled:opacity-50"
       >
         {busy ? "Copying…" : "Copy sponsor addresses"}
       </button>
@@ -490,7 +490,7 @@ export function EditEventDetailsForm({
           type="button"
           onClick={onCancel}
           disabled={busy}
-          className="border border-white/15 hover:border-white/30 text-sm font-medium px-4 rounded-lg transition-colors disabled:opacity-50"
+          className="min-h-11 border border-white/15 hover:border-white/30 text-sm font-medium px-4 rounded-lg transition-colors disabled:opacity-50"
         >
           Cancel
         </button>
@@ -530,9 +530,9 @@ function TierList({
                 onSubmit={(n, p, c) => onSubmit(i, n, p, c)}
               />
             ) : (
-              <div className="flex justify-between items-center text-sm">
-                <span className="text-slate-300">{tier.name}</span>
-                <span className="flex items-center gap-2">
+              <div className="flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-sm">
+                <span className="min-w-0 text-slate-300 wrap-anywhere">{tier.name}</span>
+                <span className="flex items-center gap-2 ml-auto">
                   <span className="font-mono text-slate-400">
                     {formatUsdc(tier.price)} · {tier.tickets_sold}/{tier.supply_cap} sold
                   </span>
@@ -541,7 +541,7 @@ function TierList({
                       type="button"
                       onClick={() => onEdit(i)}
                       disabled={busy || editingIndex !== null}
-                      className="text-xs text-violet-400 hover:text-violet-300 disabled:opacity-50"
+                      className="min-h-11 sm:min-h-0 px-2 -mr-2 text-xs text-violet-400 hover:text-violet-300 disabled:opacity-50"
                     >
                       Edit
                     </button>
@@ -646,7 +646,7 @@ function EditTierForm({
           type="button"
           onClick={onCancel}
           disabled={busy}
-          className="border border-white/15 hover:border-white/30 text-sm font-medium px-4 rounded-lg transition-colors disabled:opacity-50"
+          className="min-h-11 border border-white/15 hover:border-white/30 text-sm font-medium px-4 rounded-lg transition-colors disabled:opacity-50"
         >
           Cancel
         </button>
@@ -883,9 +883,12 @@ function BudgetLinesList({
       <p className="text-xs text-slate-500 mb-2">Published budget</p>
       <ul className="space-y-1">
         {lines.map((l) => (
-          <li key={l.id} className="flex justify-between gap-3 text-sm">
-            <span className="text-slate-300">{l.purpose}</span>
-            <span className="flex items-baseline gap-2">
+          <li
+            key={l.id}
+            className="flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-sm"
+          >
+            <span className="min-w-0 text-slate-300 wrap-anywhere">{l.purpose}</span>
+            <span className="flex items-center gap-2 ml-auto">
               <span className="font-mono text-slate-400">
                 {formatUsdc(l.released)} / {formatUsdc(l.amount)}
               </span>
@@ -903,7 +906,7 @@ function BudgetLinesList({
                   type="button"
                   disabled={busy}
                   onClick={() => onRemove(l.id)}
-                  className="text-xs text-red-400 hover:text-red-300 disabled:opacity-50"
+                  className="min-h-11 sm:min-h-0 px-2 -mr-2 text-xs text-red-400 hover:text-red-300 disabled:opacity-50"
                 >
                   Remove
                 </button>
@@ -1030,7 +1033,7 @@ function Field({
 }) {
   return (
     <div className="space-y-1">
-      <div className="flex justify-between text-sm">
+      <div className="flex flex-wrap justify-between gap-x-3 text-sm">
         <label htmlFor={id} className="text-slate-400">
           {label}
         </label>

@@ -38,7 +38,12 @@ const EMPTY_STATS = {
 async function renderPage() {
   apiMocks.organizerStats.mockResolvedValue(EMPTY_STATS);
   apiMocks.organizerEvents.mockResolvedValue({ data: [], total: 0 });
-  render(await OrganizerPage({ params: Promise.resolve({ address: OWNER }) }));
+  render(
+    await OrganizerPage({
+      params: Promise.resolve({ address: OWNER }),
+      searchParams: Promise.resolve({}),
+    })
+  );
 }
 
 describe("OrganizerPage", () => {
@@ -140,5 +145,39 @@ describe("OrganizerPage", () => {
     expect(apiMocks.organizerEvents).toHaveBeenCalledWith(OWNER, { limit: 50, offset: 50 });
     expect(screen.getByRole("link", { name: /newer/i })).toBeTruthy();
     expect(screen.queryByRole("link", { name: /older/i })).toBeNull();
+  });
+});
+
+// Issue #78 — the stat grid at 360px width.
+describe("OrganizerPage stat grid at narrow widths", () => {
+  async function renderStats() {
+    apiMocks.organizerStats.mockResolvedValue({
+      ...EMPTY_STATS,
+      total_raised: "1234567890000000",
+    });
+    apiMocks.organizerEvents.mockResolvedValue({ data: [], total: 0 });
+    render(
+      await OrganizerPage({
+        params: Promise.resolve({ address: OWNER }),
+        searchParams: Promise.resolve({}),
+      })
+    );
+  }
+
+  it("uses one column on mobile and three from sm up", async () => {
+    await renderStats();
+    const grid = screen.getByText("Events created").closest(".grid") as HTMLElement;
+    expect(grid.className).toContain("grid-cols-1");
+    expect(grid.className).toContain("sm:grid-cols-3");
+    expect(grid.className).not.toMatch(/(^|\s)grid-cols-2/);
+  });
+
+  it("lays each stat out as a label/value row on mobile, with a value that can wrap", async () => {
+    await renderStats();
+    const card = screen.getByText("Total raised").parentElement as HTMLElement;
+    expect(card.className).toContain("flex");
+    expect(card.className).toContain("sm:block");
+    const value = screen.getByText("123,456,789 USDC");
+    expect(value.className).toContain("wrap-anywhere");
   });
 });

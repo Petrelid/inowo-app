@@ -82,7 +82,7 @@ export default async function OrganizerPage({ params, searchParams }: Props) {
           </div>
         </header>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-12">
           <Stat label="Events created" value={String(stats.events_created)} />
           <Stat label="Events ended" value={String(stats.events_ended)} />
           <Stat label="Events cancelled" value={String(stats.events_cancelled)} />
@@ -138,9 +138,12 @@ export default async function OrganizerPage({ params, searchParams }: Props) {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-slate-900 border border-white/10 rounded-xl p-4">
-      <p className="text-xs text-slate-500 mb-1">{label}</p>
-      <p className="text-lg font-semibold font-mono">{value}</p>
+    // A compact label/value row on mobile; a stacked card from sm up.
+    <div className="bg-slate-900 border border-white/10 rounded-xl px-4 py-3 sm:p-4 flex items-baseline justify-between gap-4 sm:block">
+      <p className="text-xs text-slate-500 sm:mb-1">{label}</p>
+      <p className="min-w-0 text-right sm:text-left text-lg font-semibold font-mono wrap-anywhere">
+        {value}
+      </p>
     </div>
   );
 }

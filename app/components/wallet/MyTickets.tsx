@@ -202,10 +202,10 @@ export default function MyTickets() {
         return (
           <li key={key} className={panelClass}>
             <div className="flex items-start justify-between gap-4">
-              <div>
+              <div className="min-w-0">
                 <Link
                   href={`/events/${eventId}`}
-                  className="font-semibold hover:text-violet-300 transition-colors"
+                  className="font-semibold hover:text-violet-300 transition-colors wrap-anywhere"
                 >
                   {eventName}
                 </Link>

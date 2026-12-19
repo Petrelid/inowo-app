@@ -109,7 +109,7 @@ export default function CheckInPanel({ eventId, organizer, status, tierNames }: 
         <label htmlFor="ticket-id" className="text-sm text-slate-400">
           Ticket ID
         </label>
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <input
             id="ticket-id"
             inputMode="numeric"
@@ -121,12 +121,12 @@ export default function CheckInPanel({ eventId, organizer, status, tierNames }: 
               setLookup({ status: "idle" });
               setResult(null);
             }}
-            className="flex-1 bg-slate-950 border border-white/10 rounded-lg px-4 py-4 text-2xl text-center text-white focus:outline-none focus:border-violet-500"
+            className="w-full sm:flex-1 bg-slate-950 border border-white/10 rounded-lg px-4 py-4 text-2xl text-center text-white focus:outline-none focus:border-violet-500"
           />
           <button
             type="submit"
             disabled={lookup.status === "loading" || !ticketIdInput.trim()}
-            className="bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white font-medium px-6 rounded-lg transition-colors"
+            className="w-full sm:w-auto bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white font-medium px-6 rounded-lg transition-colors"
           >
             Look up
           </button>

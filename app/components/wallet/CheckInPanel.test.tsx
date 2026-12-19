@@ -24,7 +24,7 @@ describe("CheckInPanel", () => {
         tierNames={["General", "VIP"]}
       />
     );
-    expect(container.firstChild).toBeEmptyDOMElement();
+    expect(container.firstChild).toBeNull();
   });
 
   it("shows the correct banner for a refunded ticket vs. an already-redeemed one", () => {

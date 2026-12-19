@@ -70,6 +70,8 @@ describe("RefundPanel", () => {
       connect: vi.fn(),
       disconnect: vi.fn(),
       sign: vi.fn(),
+      connectedNotice: false,
+      dismissConnectedNotice: vi.fn(),
     });
     vi.mocked(inowo.sponsorTotal).mockResolvedValue(BigInt(0));
 

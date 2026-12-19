@@ -73,10 +73,72 @@ describe("OrganizerPage", () => {
     });
     apiMocks.organizerEvents.mockResolvedValue({ data: [], total: 0 });
 
-    const ui = await OrganizerPage({ params: Promise.resolve({ address: OWNER }) });
+    const ui = await OrganizerPage({
+      params: Promise.resolve({ address: OWNER }),
+      searchParams: Promise.resolve({}),
+    });
     render(ui);
 
     expect(screen.getByText("Nothing organized yet")).toBeTruthy();
     expect(notFoundMock).not.toHaveBeenCalled();
+  });
+
+  it("shows an Older link when the organizer has more events than the page size, and passes offset through", async () => {
+    apiMocks.organizerStats.mockResolvedValue({
+      events_created: 60,
+      events_ended: 0,
+      events_cancelled: 0,
+      total_raised: "0",
+      total_released: "0",
+      total_refunded: "0",
+    });
+    apiMocks.organizerEvents.mockResolvedValue({ data: [1], total: 60 });
+    apiMocks.event.mockResolvedValue({
+      id: 1,
+      name: "Event 1",
+      status: "Active",
+      date_unix: 0,
+    });
+
+    const ui = await OrganizerPage({
+      params: Promise.resolve({ address: OWNER }),
+      searchParams: Promise.resolve({}),
+    });
+    render(ui);
+
+    expect(apiMocks.organizerEvents).toHaveBeenCalledWith(OWNER, { limit: 50, offset: 0 });
+    expect(screen.getByRole("link", { name: /older/i })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: /newer/i })).toBeNull();
+  });
+
+  it("requests the next page of events via the offset search param", async () => {
+    apiMocks.organizerStats.mockResolvedValue({
+      events_created: 60,
+      events_ended: 0,
+      events_cancelled: 0,
+      total_raised: "0",
+      total_released: "0",
+      total_refunded: "0",
+    });
+    apiMocks.organizerEvents.mockResolvedValue({
+      data: Array.from({ length: 10 }, (_, i) => 51 + i),
+      total: 60,
+    });
+    apiMocks.event.mockImplementation((id: number) => ({
+      id,
+      name: `Event ${id}`,
+      status: "Active",
+      date_unix: 0,
+    }));
+
+    const ui = await OrganizerPage({
+      params: Promise.resolve({ address: OWNER }),
+      searchParams: Promise.resolve({ offset: "50" }),
+    });
+    render(ui);
+
+    expect(apiMocks.organizerEvents).toHaveBeenCalledWith(OWNER, { limit: 50, offset: 50 });
+    expect(screen.getByRole("link", { name: /newer/i })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: /older/i })).toBeNull();
   });
 });

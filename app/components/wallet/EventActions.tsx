@@ -43,11 +43,24 @@ export default function EventActions({
     now >= fundingDeadline * 1000 &&
     BigInt(balance) < BigInt(fundingGoal);
 
+  const daysLeft =
+    status === "Active" && fundingDeadline !== null && !expired
+      ? Math.max(0, Math.ceil((fundingDeadline * 1000 - now) / (24 * 60 * 60 * 1000)))
+      : null;
+
   if (status === "Ended") return null;
 
   return (
     <div className={panelClass}>
       <h2 className="font-semibold">{status === "Active" ? "Get involved" : "Refunds"}</h2>
+
+      {daysLeft !== null && (
+        <p className="text-sm text-slate-400">
+          {daysLeft === 0
+            ? "Less than a day left to reach the funding goal"
+            : `${daysLeft} ${daysLeft === 1 ? "day" : "days"} left to reach the funding goal`}
+        </p>
+      )}
 
       {expired && (
         <ExpireEventPanel

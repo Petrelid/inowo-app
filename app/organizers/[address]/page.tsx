@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import Nav from "../../components/Nav";
@@ -13,9 +14,11 @@ import type { InowoEvent } from "../../lib/types";
 
 interface Props {
   params: Promise<{ address: string }>;
+  searchParams: Promise<{ offset?: string }>;
 }
 
 const STATUS_ORDER = { Active: 0, Ended: 1, Cancelled: 2 } as const;
+const PAGE_SIZE = 50;
 
 function byRelevance(a: InowoEvent, b: InowoEvent) {
   return STATUS_ORDER[a.status] - STATUS_ORDER[b.status] || b.date_unix - a.date_unix;
@@ -26,19 +29,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${shortAddress(address)} | Inowo` };
 }
 
-export default async function OrganizerPage({ params }: Props) {
+export default async function OrganizerPage({ params, searchParams }: Props) {
   await connection();
   const address = (await params).address;
   if (!isStellarAddress(address)) notFound();
 
+  const rawOffset = (await searchParams).offset;
+  const offset = rawOffset && /^\d+$/.test(rawOffset) ? Number(rawOffset) : 0;
+
   const [stats, organizerEvents] = await Promise.all([
     api.organizerStats(address),
-    api.organizerEvents(address),
+    api.organizerEvents(address, { limit: PAGE_SIZE, offset }),
   ]);
 
   const events = (await Promise.all(organizerEvents.data.map((id) => api.event(id)))).sort(
     byRelevance
   );
+
+  const hasOlder = offset + organizerEvents.data.length < organizerEvents.total;
+  const hasNewer = offset > 0;
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
@@ -92,11 +101,35 @@ export default async function OrganizerPage({ params }: Props) {
             <p className="text-slate-500 text-sm">This address has never created an event.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {events.map((event) => (
-              <EventCard key={event.id} event={event} />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {events.map((event) => (
+                <EventCard key={event.id} event={event} />
+              ))}
+            </div>
+            {(hasNewer || hasOlder) && (
+              <div className="flex justify-between mt-8 text-sm">
+                {hasNewer ? (
+                  <Link
+                    href={`/organizers/${address}?offset=${Math.max(0, offset - PAGE_SIZE)}`}
+                    className="text-violet-400 hover:text-violet-300"
+                  >
+                    ← Newer
+                  </Link>
+                ) : (
+                  <span />
+                )}
+                {hasOlder && (
+                  <Link
+                    href={`/organizers/${address}?offset=${offset + PAGE_SIZE}`}
+                    className="text-violet-400 hover:text-violet-300"
+                  >
+                    Older →
+                  </Link>
+                )}
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

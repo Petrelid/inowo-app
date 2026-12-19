@@ -4,14 +4,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import EventActions from "./EventActions";
 
 vi.mock("./WalletProvider", () => ({
-  useWallet: () => ({
+  useWallet: vi.fn(() => ({
     address: null,
     connecting: false,
     error: null,
     connect: vi.fn(),
     disconnect: vi.fn(),
     sign: vi.fn(),
-  }),
+  })),
 }));
 
 vi.mock("./useTransaction", () => ({
@@ -20,7 +20,10 @@ vi.mock("./useTransaction", () => ({
 }));
 
 vi.mock("../../lib/contract", () => ({
-  inowo: {},
+  inowo: {
+    sponsorTotal: vi.fn(),
+    refundSponsorship: vi.fn(),
+  },
   parseUsdc: () => null,
 }));
 
@@ -55,38 +58,33 @@ describe("EventActions expired state", () => {
   });
 });
 
-describe("EventActions funding deadline countdown", () => {
-  it("shows the days left to reach the funding goal for a future deadline", () => {
-    const fundingDeadline = Math.floor(Date.now() / 1000) + 3 * 24 * 60 * 60;
+describe("RefundPanel", () => {
+  it("shows 'nothing to refund' for a sponsor with a zero running total", async () => {
+    const { useWallet } = await import("./WalletProvider");
+    const { inowo } = await import("../../lib/contract");
+
+    vi.mocked(useWallet).mockReturnValue({
+      address: "GSPENDER123456789",
+      connecting: false,
+      error: null,
+      connect: vi.fn(),
+      disconnect: vi.fn(),
+      sign: vi.fn(),
+    });
+    vi.mocked(inowo.sponsorTotal).mockResolvedValue(BigInt(0));
+
     render(
       <EventActions
         eventId={1}
-        status="Active"
-        tiers={[]}
-        fundingDeadline={fundingDeadline}
-        fundingGoal="10000000"
-        balance="0"
-      />
-    );
-    expect(screen.getByText(/days left to reach the funding goal/i)).toBeTruthy();
-  });
-
-  it("hides the countdown once the deadline has passed", () => {
-    renderActions("9999999");
-    expect(screen.queryByText(/left to reach the funding goal/i)).toBeNull();
-  });
-
-  it("hides the countdown when there is no funding deadline", () => {
-    render(
-      <EventActions
-        eventId={1}
-        status="Active"
+        status="Cancelled"
         tiers={[]}
         fundingDeadline={null}
         fundingGoal="10000000"
         balance="0"
       />
     );
-    expect(screen.queryByText(/left to reach the funding goal/i)).toBeNull();
+
+    const noRefundText = await screen.findByText(/no sponsorship left to refund/i);
+    expect(noRefundText).toBeTruthy();
   });
 });

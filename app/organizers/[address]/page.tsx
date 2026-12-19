@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import Nav from "../../components/Nav";
 import Breadcrumbs from "../../components/Breadcrumbs";
 import BackButton from "../../components/BackButton";
+import CopyAddressButton from "../../components/CopyAddressButton";
 import EventCard from "../../components/EventCard";
 import { api } from "../../lib/api";
 import { isStellarAddress } from "../../lib/contract";
@@ -65,6 +66,20 @@ export default async function OrganizerPage({ params, searchParams }: Props) {
         <header className="mb-10">
           <p className="text-sm text-slate-500 mb-1">Organizer</p>
           <h1 className="text-2xl sm:text-3xl font-bold font-mono break-all">{address}</h1>
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <CopyAddressButton address={address} />
+            {/* Same target as the homepage's "View Contract" link: the contract
+                repository's default branch, so it always shows the latest source. */}
+            <a
+              href="https://github.com/inowo-labs/inowo-Contract"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View on GitHub: inowo-Contract smart contract source (opens in new tab)"
+              className="text-sm text-slate-400 hover:text-white transition-colors"
+            >
+              View on GitHub ↗
+            </a>
+          </div>
         </header>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-12">

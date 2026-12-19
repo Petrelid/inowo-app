@@ -105,6 +105,34 @@ describe("OrganizerPanel", () => {
   });
 });
 
+describe("TierList", () => {
+  it("only shows an Edit control for tiers with zero tickets sold", () => {
+    const tiers = [
+      { name: "General", price: "5000000", supply_cap: 100, tickets_sold: 0 },
+      { name: "VIP", price: "10000000", supply_cap: 50, tickets_sold: 5 },
+    ];
+    render(
+      <OrganizerPanel
+        eventId={1}
+        status="Active"
+        organizer={ORGANIZER}
+        balance="0"
+        fundingGoal="20000000"
+        name="Community event"
+        description="Description"
+        venue="Venue"
+        tiers={tiers}
+        payouts={[]}
+        budgetLines={[]}
+      />
+    );
+
+    const editButtons = screen.queryAllByRole("button", { name: "Edit" });
+    expect(editButtons).toHaveLength(1);
+    expect(editButtons[0]).toBeTruthy();
+  });
+});
+
 describe("EditEventDetailsForm", () => {
   function renderForm(name = "", description = "", venue = "") {
     render(
